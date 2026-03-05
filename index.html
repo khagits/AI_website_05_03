@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My First AI Prompted Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1>My First AI Prompted Website</h1>
+
+    <div class="topbar">
+
+        <select id="language" onchange="switchLang()">
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+        </select>
+
+        <div id="nyTime"></div>
+
+        <select id="aiSelect">
+            <option value="https://chat.openai.com">ChatGPT</option>
+            <option value="https://gemini.google.com">Gemini</option>
+            <option value="https://copilot.microsoft.com">Copilot</option>
+        </select>
+
+        <button onclick="openAI()">Open AI</button>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <nav>
+
+        <button onclick="openModule('tasks')">AI Study Tasks</button>
+        <button onclick="openModule('notes')">AI Notes</button>
+        <button onclick="openModule('datasets')">Dataset Tracker</button>
+        <button onclick="openModule('timer')">Focus Timer</button>
+        <button onclick="openModule('prompts')">Prompt Lab</button>
+
+    </nav>
+
+    <main>
+
+        <!-- TASKS -->
+        <section id="tasks" class="module">
+
+            <h2 data-en="AI Study Tasks" data-ru="Задачи обучения ИИ"></h2>
+
+            <input id="taskInput">
+            <button onclick="addTask()">Add</button>
+
+            <ul id="taskList"></ul>
+
+        </section>
+
+
+        <!-- NOTES -->
+        <section id="notes" class="module">
+
+            <h2 data-en="AI Notes" data-ru="Заметки ИИ"></h2>
+
+            <input id="noteInput">
+            <button onclick="addNote()">Add</button>
+
+            <input id="noteSearch" placeholder="Search..." onkeyup="searchNotes()">
+
+            <ul id="noteList"></ul>
+
+        </section>
+
+
+        <!-- DATASETS -->
+        <section id="datasets" class="module">
+
+            <h2 data-en="Dataset Tracker" data-ru="Отслеживание датасетов"></h2>
+
+            <input id="datasetName" placeholder="Dataset name">
+
+            <input id="datasetTag" placeholder="Tag">
+
+            <select id="datasetStatus">
+                <option>New</option>
+                <option>Processing</option>
+                <option>Done</option>
+            </select>
+
+            <button onclick="addDataset()">Add</button>
+
+            <ul id="datasetList"></ul>
+
+        </section>
+
+
+        <!-- TIMER -->
+        <section id="timer" class="module">
+
+            <h2 data-en="Focus Timer" data-ru="Таймер концентрации"></h2>
+
+            <div id="timeDisplay">25:00</div>
+
+            <button onclick="startTimer()">Start</button>
+            <button onclick="resetTimer()">Reset</button>
+
+        </section>
+
+
+        <!-- PROMPTS -->
+        <section id="prompts" class="module">
+
+            <h2 data-en="Prompt Lab" data-ru="Лаборатория промптов"></h2>
+
+            <input id="promptTitle" placeholder="Prompt name">
+
+            <textarea id="promptText"></textarea>
+
+            <button onclick="savePrompt()">Save</button>
+
+            <ul id="promptList"></ul>
+
+            <div id="promptRunner"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
